@@ -10,10 +10,10 @@ pub struct Scaffold {
 }
 
 impl Scaffold {
-    pub fn new(cx: &mut Context<Self>) -> Self {
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         Self {
             page: Page::Dashboard,
-            dashboard: cx.new(|_| DashboardView::new()),
+            dashboard: cx.new(|cx| DashboardView::new(window, cx)),
         }
     }
     fn current_page(&self) -> AnyElement {

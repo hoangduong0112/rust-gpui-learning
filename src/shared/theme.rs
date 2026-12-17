@@ -11,13 +11,7 @@ struct ActiveScheme(ColorScheme);
 impl Global for ActiveScheme {}
 
 pub fn init(cx: &mut App) {
-    let mode: ThemeMode = cx.window_appearance().into();
-    let name = if mode.is_dark() {
-        ColorScheme::DARK_NAME
-    } else {
-        ColorScheme::LIGHT_NAME
-    };
-    set_scheme(name, cx);
+    set_scheme(ColorScheme::LIGHT_NAME, cx);
 }
 
 pub fn set_scheme(name: &str, cx: &mut App) -> bool {

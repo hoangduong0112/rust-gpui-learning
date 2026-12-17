@@ -10,11 +10,8 @@ pub struct BootstrapView {
 }
 
 impl BootstrapView {
-    pub fn new(cx: &mut Context<Self>) -> Self {
-        fn fun_name(cx: &mut Context<'_, Scaffold>) -> Scaffold {
-            Scaffold::new(cx)
-        }
-        let scaffold = cx.new(fun_name);
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let scaffold = cx.new(|cx| Scaffold::new(window, cx));
         Self { scaffold }
     }
 }
